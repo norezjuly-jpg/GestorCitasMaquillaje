@@ -1,0 +1,140 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="welcome-banner">
+    <div>
+        <span class="welcome-label">BEAUTY STUDIO</span>
+        <h1>¡Bienvenida a tu espacio de belleza!</h1>
+        <p>
+            Organiza tus citas, administra tus clientes
+            y gestiona tus servicios desde un solo lugar.
+        </p>
+    </div>
+
+    <i class="bi bi-stars welcome-icon"></i>
+</div>
+
+<h2 class="page-title">Panel principal</h2>
+<p class="page-subtitle">
+    Consulta el resumen general de tu negocio.
+</p>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="bi bi-calendar-heart"></i>
+        </div>
+        <h3 id="totalCitas">—</h3>
+        <p>Citas registradas</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="bi bi-people"></i>
+        </div>
+        <h3 id="totalClientes">—</h3>
+        <p>Clientes registrados</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="bi bi-person-heart"></i>
+        </div>
+        <h3 id="totalMaquillistas">—</h3>
+        <p>Maquillistas</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="bi bi-brush"></i>
+        </div>
+        <h3 id="totalServicios">—</h3>
+        <p>Servicios disponibles</p>
+    </div>
+
+</div>
+
+<div class="content-card">
+
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3 mb-4">
+
+        <h3 class="mb-0">
+            <i class="bi bi-calendar-week"></i>
+            Citas recientes
+        </h3>
+
+        <a asp-controller="Citas"
+           asp-action="Index"
+           class="btn-beauty">
+            <i class="bi bi-calendar-plus"></i>
+            Gestionar citas
+        </a>
+
+    </div>
+
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Maquillista</th>
+                    <th>Servicio</th>
+                    <th>Fecha</th>
+                    <th>Monto</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaCitas">
+                <tr>
+                    <td colspan="6" class="text-center py-4">
+                        Pendiente de conexión con la API.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<div class="content-card">
+    <h3>
+        <i class="bi bi-lightning-charge"></i>
+        Accesos rápidos
+    </h3>
+
+    <div class="quick-actions">
+
+        <a asp-controller="Citas"
+           asp-action="Index"
+           class="quick-action">
+            <i class="bi bi-calendar-plus"></i>
+            Gestionar citas
+        </a>
+
+        <a asp-controller="Clientes"
+           asp-action="Index"
+           class="quick-action">
+            <i class="bi bi-person-plus"></i>
+            Gestionar clientes
+        </a>
+
+        <a asp-controller="Maquillistas"
+           asp-action="Index"
+           class="quick-action">
+            <i class="bi bi-person-heart"></i>
+            Gestionar maquillistas
+        </a>
+
+        <a asp-controller="Servicios"
+           asp-action="Index"
+           class="quick-action">
+            <i class="bi bi-brush"></i>
+            Gestionar servicios
+        </a>
+
+    </div>
+</div>

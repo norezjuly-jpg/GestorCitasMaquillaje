@@ -1,0 +1,265 @@
+﻿@{
+    ViewData["Title"] = "Servicios";
+}
+
+<div class="container-fluid py-4">
+
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold" style="color:#6f4b7e;">
+                <i class="bi bi-stars"></i>
+                Gestión de servicios
+            </h2>
+
+            <p class="text-muted">
+                Administra los servicios de belleza de tu negocio.
+            </p>
+        </div>
+
+        <button class="btn text-white"
+                style="background:#8e5aa8;"
+                id="btnNuevoServicio"
+                data-bs-toggle="modal"
+                data-bs-target="#modalServicio">
+
+            <i class="bi bi-plus-circle"></i>
+            Nuevo servicio
+        </button>
+
+    </div>
+
+    <!-- Tarjeta principal -->
+    <div class="card border-0 shadow-sm"
+         style="border-radius:18px;">
+
+        <div class="card-body p-4">
+
+            <!-- Buscador -->
+            <div class="row mb-4">
+
+                <div class="col-md-6">
+
+                    <div class="input-group">
+
+                        <span class="input-group-text"
+                              style="background:#eadcf8;">
+                            <i class="bi bi-search"></i>
+                        </span>
+
+                        <input type="text"
+                               class="form-control"
+                               id="buscarServicio"
+                               placeholder="Buscar servicio...">
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 text-end">
+
+                    <button class="btn"
+                            style="background:#eadcf8; color:#6f4b7e;"
+                            id="btnActualizarServicios">
+
+                        <i class="bi bi-arrow-clockwise"></i>
+                        Actualizar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Notificaciones -->
+            <div id="mensajeServicios"></div>
+
+            <!-- Tabla de servicios -->
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead style="background:#eadcf8; color:#6f4b7e;">
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Precio</th>
+                            <th>Duración</th>
+                            <th>Acciones</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tablaServicios">
+
+                        <tr>
+                            <td colspan="6"
+                                class="text-center text-muted py-4">
+                                Cargando servicios...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Contador -->
+            <div class="text-muted mt-3"
+                 id="contadorServicios">
+                0 servicios registrados
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Modal de servicios -->
+<div class="modal fade" id="modalServicio" tabindex="-1"
+     aria-labelledby="tituloModalServicio" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+
+        <div class="modal-content border-0"
+             style="border-radius:18px;">
+
+            <!-- Encabezado -->
+            <div class="modal-header"
+                 style="background:#eadcf8;">
+
+                <h5 class="modal-title fw-bold"
+                    style="color:#6f4b7e;"
+                    id="tituloModalServicio">
+
+                    <i class="bi bi-stars"></i>
+                    Nuevo servicio
+
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <!-- Formulario -->
+            <div class="modal-body p-4">
+
+                <form id="formServicio">
+
+                    <input type="hidden" id="servicioId">
+
+                    <div id="mensajeFormularioServicio"></div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold"
+                               for="nombreServicio">
+                            Nombre del servicio
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="nombreServicio"
+                               placeholder="Ej. Maquillaje de novia"
+                               required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold"
+                               for="descripcionServicio">
+                            Descripción
+                        </label>
+
+                        <textarea class="form-control"
+                                  id="descripcionServicio"
+                                  rows="3"
+                                  placeholder="Describe el servicio..."
+                                  required></textarea>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label fw-semibold"
+                                   for="precioServicio">
+                                Precio (RD$)
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   id="precioServicio"
+                                   min="0.01"
+                                   step="0.01"
+                                   placeholder="1500"
+                                   required>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label fw-semibold"
+                                   for="duracionServicio">
+                                Duración (minutos)
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   id="duracionServicio"
+                                   min="1"
+                                   step="1"
+                                   placeholder="60"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- Botones -->
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button type="submit"
+                        class="btn text-white"
+                        style="background:#8e5aa8;"
+                        id="btnGuardarServicio"
+                        form="formServicio">
+
+                    <i class="bi bi-check-circle"></i>
+                    Guardar servicio
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+    <script src="~/js/servicios.js" asp-append-version="true"></script>
+}

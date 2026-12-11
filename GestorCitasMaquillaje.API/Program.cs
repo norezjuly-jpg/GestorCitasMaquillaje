@@ -1,3 +1,4 @@
+
 using GestorCitasMaquillaje.Application.Contract;
 using GestorCitasMaquillaje.Application.Service;
 using GestorCitasMaquillaje.Infrastructure.Context;
@@ -5,16 +6,28 @@ using GestorCitasMaquillaje.Infrastructure.Interfaces;
 using GestorCitasMaquillaje.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 
-
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
+// Configuración de controladores y Swagger
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+// Configuración de CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("BeautyStudio", policy =>
+    {
+        policy.WithOrigins(
+            "https://localhost:7176",
+            "https://localhost:7053"
+        )
+        .AllowAnyHeader()
+        .AllowAnyMethod();
+    });
+});
+
+// Conexión a la base de datos
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
@@ -32,7 +45,7 @@ builder.Services.AddScoped<ICitaService, CitaService>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Configuración de Swagger
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -40,6 +53,11 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseRouting();
+
+// Activar CORS
+app.UseCors("BeautyStudio");
 
 app.UseAuthorization();
 

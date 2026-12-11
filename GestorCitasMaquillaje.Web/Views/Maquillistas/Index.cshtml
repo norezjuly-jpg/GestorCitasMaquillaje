@@ -1,0 +1,333 @@
+﻿@{
+    ViewData["Title"] = "Gestión de maquillistas";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2 class="fw-bold" style="color: #6f4b7e;">
+            <i class="bi bi-person-heart"></i>
+            Gestión de maquillistas
+        </h2>
+
+        <p class="text-muted mb-0">
+            Administra tu equipo de profesionales de belleza.
+        </p>
+    </div>
+
+    <button type="button"
+            class="btn-beauty"
+            id="btnNuevaMaquillista"
+            data-bs-toggle="modal"
+            data-bs-target="#modalMaquillista">
+
+        <i class="bi bi-person-plus"></i>
+        Nueva maquillista
+
+    </button>
+
+</div>
+
+<div class="card border-0 shadow-sm p-4"
+     style="border-radius: 22px;">
+
+    <!-- Buscador y filtro -->
+    <div class="row mb-4">
+
+        <div class="col-md-8">
+
+            <label for="buscarMaquillista"
+                   class="form-label"
+                   style="color: #6f4b7e;">
+                Buscar maquillista
+            </label>
+
+            <div class="input-group">
+
+                <span class="input-group-text">
+                    <i class="bi bi-search"></i>
+                </span>
+
+                <input type="text"
+                       id="buscarMaquillista"
+                       class="form-control"
+                       placeholder="Buscar por nombre o especialidad..." />
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <label for="filtroDisponibilidad"
+                   class="form-label"
+                   style="color: #6f4b7e;">
+                Filtrar por disponibilidad
+            </label>
+
+            <select id="filtroDisponibilidad"
+                    class="form-select">
+
+                <option value="">Todas</option>
+                <option value="true">Disponibles</option>
+                <option value="false">No disponibles</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <!-- Notificaciones -->
+    <div id="mensajeMaquillistas" role="status"></div>
+
+    <!-- Tabla de maquillistas -->
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead style="background: #f5edf9; color: #6f4b7e;">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre completo</th>
+                    <th>Teléfono</th>
+                    <th>Correo electrónico</th>
+                    <th>Especialidad</th>
+                    <th>Horario</th>
+                    <th>Disponibilidad</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="tablaMaquillistas">
+
+                <tr>
+                    <td colspan="8"
+                        class="text-center text-muted py-4">
+                        Cargando maquillistas...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Contador y actualización -->
+    <div class="d-flex justify-content-between
+                align-items-center mt-3">
+
+        <span id="contadorMaquillistas"
+              class="text-muted">
+
+            0 maquillistas registradas
+
+        </span>
+
+        <button type="button"
+                id="btnActualizarMaquillistas"
+                class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-clockwise"></i>
+            Actualizar
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- Modal para registrar y editar maquillistas -->
+<div class="modal fade"
+     id="modalMaquillista"
+     tabindex="-1"
+     aria-labelledby="tituloModalMaquillista"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+
+        <div class="modal-content"
+             style="border-radius: 20px;">
+
+            <div class="modal-header">
+
+                <div>
+                    <h5 class="modal-title fw-bold"
+                        id="tituloModalMaquillista"
+                        style="color: #6f4b7e;">
+                        Nueva maquillista
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Completa la información de la profesional.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar">
+                </button>
+
+            </div>
+
+            <div class="modal-body p-4">
+
+                <form id="formMaquillista">
+
+                    <input type="hidden" id="maquillistaId" />
+
+                    <div id="mensajeFormularioMaquillista"
+                         role="status"></div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label for="nombreMaquillista"
+                                   class="form-label">
+                                Nombre *
+                            </label>
+
+                            <input type="text"
+                                   id="nombreMaquillista"
+                                   class="form-control"
+                                   placeholder="Nombre"
+                                   required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="apellidoMaquillista"
+                                   class="form-label">
+                                Apellido *
+                            </label>
+
+                            <input type="text"
+                                   id="apellidoMaquillista"
+                                   class="form-control"
+                                   placeholder="Apellido"
+                                   required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="telefonoMaquillista"
+                                   class="form-label">
+                                Teléfono *
+                            </label>
+
+                            <input type="tel"
+                                   id="telefonoMaquillista"
+                                   class="form-control"
+                                   placeholder="8095550103"
+                                   required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="emailMaquillista"
+                                   class="form-label">
+                                Correo electrónico
+                            </label>
+
+                            <input type="email"
+                                   id="emailMaquillista"
+                                   class="form-control"
+                                   placeholder="correo@example.com" />
+                        </div>
+
+                        <div class="col-12">
+                            <label for="especialidadMaquillista"
+                                   class="form-label">
+                                Especialidad *
+                            </label>
+
+                            <input type="text"
+                                   id="especialidadMaquillista"
+                                   class="form-control"
+                                   placeholder="Ej. Maquillaje profesional"
+                                   required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="horaInicioMaquillista"
+                                   class="form-label">
+                                Hora de inicio *
+                            </label>
+
+                            <input type="time"
+                                   id="horaInicioMaquillista"
+                                   class="form-control"
+                                   value="09:00"
+                                   required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="horaFinMaquillista"
+                                   class="form-label">
+                                Hora de finalización *
+                            </label>
+
+                            <input type="time"
+                                   id="horaFinMaquillista"
+                                   class="form-control"
+                                   value="18:00"
+                                   required />
+                        </div>
+
+                        <div class="col-12 mt-4">
+
+                            <div class="form-check form-switch">
+
+                                <input type="checkbox"
+                                       id="disponibleMaquillista"
+                                       class="form-check-input"
+                                       checked />
+
+                                <label class="form-check-label"
+                                       for="disponibleMaquillista">
+                                    Maquillista disponible
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button type="submit"
+                        form="formMaquillista"
+                        id="btnGuardarMaquillista"
+                        class="btn-beauty">
+
+                    <i class="bi bi-check-circle"></i>
+                    Guardar maquillista
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+    <script src="~/js/maquillistas.js"
+            asp-append-version="true"></script>
+}

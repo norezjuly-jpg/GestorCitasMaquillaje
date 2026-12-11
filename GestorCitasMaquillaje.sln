@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GestorCitasMaquillaje.Infra
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GestorCitasMaquillaje.Application", "GestorCitasMaquillaje.Application\GestorCitasMaquillaje.Application.csproj", "{5E43A769-686E-445F-9CB2-3BE5D22CCFB6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GestorCitasMaquillaje.Web", "GestorCitasMaquillaje.Web\GestorCitasMaquillaje.Web.csproj", "{AED2613B-95D1-4559-9F37-DC5595637E18}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{5E43A769-686E-445F-9CB2-3BE5D22CCFB6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5E43A769-686E-445F-9CB2-3BE5D22CCFB6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5E43A769-686E-445F-9CB2-3BE5D22CCFB6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AED2613B-95D1-4559-9F37-DC5595637E18}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AED2613B-95D1-4559-9F37-DC5595637E18}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AED2613B-95D1-4559-9F37-DC5595637E18}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AED2613B-95D1-4559-9F37-DC5595637E18}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

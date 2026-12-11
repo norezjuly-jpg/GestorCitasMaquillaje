@@ -1,0 +1,233 @@
+﻿@{
+    ViewData["Title"] = "Gestión de clientes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2 class="fw-bold" style="color: #6f4b7e;">
+            <i class="bi bi-people"></i>
+            Gestión de clientes
+        </h2>
+
+        <p class="text-muted mb-0">
+            Administra y organiza la información de tus clientes.
+        </p>
+    </div>
+
+    <button type="button"
+            class="btn-beauty"
+            id="btnNuevoCliente"
+            data-bs-toggle="modal"
+            data-bs-target="#modalCliente">
+
+        <i class="bi bi-person-plus"></i>
+        Nuevo cliente
+    </button>
+
+</div>
+
+<div class="card border-0 shadow-sm p-4"
+     style="border-radius: 22px;">
+
+    <!-- Buscador -->
+    <div class="mb-4">
+
+        <label for="buscarCliente" class="form-label"
+               style="color: #6f4b7e;">
+            Buscar cliente
+        </label>
+
+        <div class="input-group">
+
+            <span class="input-group-text">
+                <i class="bi bi-search"></i>
+            </span>
+
+            <input type="text"
+                   id="buscarCliente"
+                   class="form-control"
+                   placeholder="Buscar por nombre, teléfono o correo..." />
+
+        </div>
+
+    </div>
+
+    <!-- Notificaciones -->
+    <div id="mensajeClientes" role="status"></div>
+
+    <!-- Tabla de clientes -->
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead style="background: #f5edf9; color: #6f4b7e;">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Teléfono</th>
+                    <th>Correo electrónico</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="tablaClientes">
+
+                <tr>
+                    <td colspan="6"
+                        class="text-center text-muted py-4">
+                        Cargando clientes...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Contador y actualización -->
+    <div class="d-flex justify-content-between
+                align-items-center mt-3">
+
+        <span id="contadorClientes" class="text-muted">
+            0 clientes registrados
+        </span>
+
+        <button type="button"
+                id="btnActualizarClientes"
+                class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-clockwise"></i>
+            Actualizar
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- Modal de clientes -->
+<div class="modal fade" id="modalCliente"
+     tabindex="-1" aria-hidden="true"
+     aria-labelledby="tituloModalCliente">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+                    <h5 class="modal-title fw-bold"
+                        id="tituloModalCliente">
+                        Nuevo cliente
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Completa la información del cliente.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form id="formCliente">
+
+                    <input type="hidden" id="clienteId" />
+
+                    <div class="mb-3">
+                        <label for="nombreCliente" class="form-label">
+                            Nombre *
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="nombreCliente"
+                               placeholder="Ej. Ana"
+                               required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="apellidoCliente" class="form-label">
+                            Apellido *
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="apellidoCliente"
+                               placeholder="Ej. Martínez"
+                               required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="telefonoCliente" class="form-label">
+                            Teléfono *
+                        </label>
+
+                        <input type="tel"
+                               class="form-control"
+                               id="telefonoCliente"
+                               placeholder="809-000-0000"
+                               required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="emailCliente" class="form-label">
+                            Correo electrónico *
+                        </label>
+
+                        <input type="email"
+                               class="form-control"
+                               id="emailCliente"
+                               placeholder="cliente@example.com"
+                               required />
+                    </div>
+
+                    <div id="mensajeFormularioCliente"
+                         role="status"></div>
+
+                </form>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button type="submit"
+                        form="formCliente"
+                        class="btn-beauty"
+                        id="btnGuardarCliente">
+
+                    <i class="bi bi-check-circle"></i>
+                    Guardar cliente
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/clientes.js" asp-append-version="true"></script>
+}

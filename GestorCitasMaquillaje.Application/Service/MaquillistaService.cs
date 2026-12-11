@@ -3,6 +3,7 @@ using GestorCitasMaquillaje.Application.Core;
 using GestorCitasMaquillaje.Application.Dtos.Maquillista;
 using GestorCitasMaquillaje.Domain.Entities;
 using GestorCitasMaquillaje.Infrastructure.Interfaces;
+using GestorCitasMaquillaje.Domain.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -50,20 +51,31 @@ namespace GestorCitasMaquillaje.Application.Service
             if (todas.Any(m => m.Telefono == telefono))
                 return ServiceResult.Fail("Ya existe una maquillista con ese teléfono.");
 
-            var maquillista = new Maquillista
+            var maquillista = new Maquillista(
+                dto.Nombre.Trim(),
+                dto.Apellido.Trim(),
+                telefono,
+                string.IsNullOrWhiteSpace(dto.Email)
+                ? null : dto.Email.Trim(),
+                string.IsNullOrWhiteSpace(dto.Especialidad)
+                ? null : dto.Especialidad.Trim()
+                )
+
             {
-                Nombre = dto.Nombre.Trim(),
-                Apellido = dto.Apellido.Trim(),
-                Telefono = telefono,
-                Email = string.IsNullOrWhiteSpace(dto.Email) ? null : dto.Email.Trim(),
-                Especialidad = string.IsNullOrWhiteSpace(dto.Especialidad) ? null : dto.Especialidad.Trim(),
                 Disponible = dto.Disponible,
                 HoraInicio = dto.HoraInicio,
                 HoraFin = dto.HoraFin
             };
 
             await _repository.AddAsync(maquillista);
-            return ServiceResult.Ok(ToDto(maquillista), "Maquillista creada correctamente.");
+
+            Person persona = maquillista;
+
+            return ServiceResult.Ok(
+                ToDto(maquillista),
+                $"{maquillista.ObtenerTipoPersona()} " +
+                $"{maquillista.ObtenerNombreCompleto(true)} registrada correctamente."
+                );
         }
 
         public async Task<ServiceResult> UpdateAsync(ActualizarMaquillistaDto dto)

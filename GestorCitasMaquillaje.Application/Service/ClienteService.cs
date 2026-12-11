@@ -4,6 +4,7 @@ using GestorCitasMaquillaje.Application.Dtos.Cliente;
 using GestorCitasMaquillaje.Domain.Entities;
 using GestorCitasMaquillaje.Infrastructure.Exceptions;
 using GestorCitasMaquillaje.Infrastructure.Interfaces;
+using GestorCitasMaquillaje.Domain.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -46,16 +47,22 @@ namespace GestorCitasMaquillaje.Application.Service
 
             try
             {
-                var cliente = new Cliente
-                {
-                    Nombre = dto.Nombre.Trim(),
-                    Apellido = dto.Apellido.Trim(),
-                    Telefono = SoloDigitos(dto.Telefono),
-                    Email = string.IsNullOrWhiteSpace(dto.Email) ? null : dto.Email.Trim()
-                };
+                var cliente = new Cliente(
+                    dto.Nombre.Trim(),
+                    dto.Apellido.Trim(),
+                    SoloDigitos(dto.Telefono),
+                    string.IsNullOrWhiteSpace(dto.Email)
+                    ? null : dto.Email.Trim()
+                    );
 
                 await _repository.AddAsync(cliente);
-                return ServiceResult.Ok(ToDto(cliente), "Cliente creado correctamente.");
+
+                Person persona = cliente;
+                return ServiceResult.Ok(
+                    ToDto(cliente),
+                    $"{cliente.ObtenerTipoPersona()} " +
+                    $"{cliente.ObtenerNombreCompleto()} registrado correctamente."
+                    );
             }
             catch (ClienteException ex)
             {

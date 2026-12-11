@@ -1,0 +1,93 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Beauty Studio</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <i class="bi bi-stars"></i>
+                <h2>Beauty Studio</h2>
+                <p>Gestión de citas</p>
+            </div>
+
+            <div class="menu-title">MENÚ PRINCIPAL</div>
+
+            <nav class="sidebar-menu">
+
+                <a asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-grid"></i>
+                    Inicio
+                </a>
+
+                <a asp-controller="Citas" asp-action="Index">
+                    <i class="bi bi-calendar-heart"></i>
+                    Citas
+                </a>
+
+                <a asp-controller="Clientes" asp-action="Index">
+                    <i class="bi bi-people"></i>
+                    Clientes
+                </a>
+
+                <a asp-controller="Maquillistas" asp-action="Index">
+                    <i class="bi bi-person-heart"></i>
+                    Maquillistas
+                </a>
+
+                <a asp-controller="Servicios" asp-action="Index">
+                    <i class="bi bi-brush"></i>
+                    Servicios
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <i class="bi bi-heart"></i>
+                Beauty Studio &copy; 2026
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h4>Gestor de citas de maquillaje</h4>
+                    <span>Panel de administración</span>
+                </div>
+
+                <div class="user-profile">
+                    <i class="bi bi-person-circle"></i>
+                    <span>Administración</span>
+                </div>
+            </header>
+
+            <section class="page-content">
+                @RenderBody()
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

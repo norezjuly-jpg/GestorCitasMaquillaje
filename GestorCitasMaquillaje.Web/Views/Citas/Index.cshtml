@@ -1,0 +1,308 @@
+﻿@{
+    ViewData["Title"] = "Gestión de citas";
+}
+
+<div class="d-flex justify-content-between
+            align-items-center flex-wrap gap-3 mb-4">
+
+    <div>
+        <h1 class="page-title">
+            <i class="bi bi-calendar-heart"></i>
+            Gestión de citas
+        </h1>
+
+        <p class="page-subtitle mb-0">
+            Organiza y administra las citas de tus clientes.
+        </p>
+    </div>
+
+    <button type="button"
+            class="btn-beauty"
+            id="btnNuevaCita">
+
+        <i class="bi bi-calendar-plus"></i>
+        Nueva cita
+    </button> 
+
+</div>
+
+<div class="content-card">
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-8">
+            <label class="form-label">Buscar cita</label>
+
+            <div class="input-group">
+                <span class="input-group-text">
+                    <i class="bi bi-search"></i>
+                </span>
+
+                <input type="search"
+                       id="buscarCita"
+                       class="form-control"
+                       placeholder="Buscar cliente, maquillista o servicio..." />
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Filtrar por estado</label>
+
+            <select id="filtroEstado" class="form-select">
+                <option value="">Todos los estados</option>
+                <option value="Pendiente">Pendiente</option>
+                <option value="Confirmada">Confirmada</option>
+                <option value="Completada">Completada</option>
+                <option value="Cancelada">Cancelada</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div id="mensajeCitas" role="status"></div>
+
+    <div class="table-responsive">
+
+        <table class="table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Maquillista</th>
+                    <th>Servicio</th>
+                    <th>Fecha y hora</th>
+                    <th>Total</th>
+                    <th>Pagado</th>
+                    <th>Pendiente</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaGestionCitas">
+                <tr>
+                    <td colspan="10" class="text-center py-4">
+                        Cargando citas...
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="d-flex justify-content-between
+                align-items-center mt-3">
+
+        <span class="text-muted" id="contadorCitas">
+            Consultando registros...
+        </span>
+
+        <button type="button"
+                class="btn btn-outline-secondary"
+                id="btnActualizarCitas">
+
+            <i class="bi bi-arrow-clockwise"></i>
+            Actualizar
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL DE REGISTRO DE CITAS -->
+<div class="modal fade" id="modalCita" tabindex="-1"
+     aria-labelledby="tituloModalCita" aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered
+                modal-dialog-scrollable">
+
+        <div class="modal-content modal-beauty">
+
+            <div class="modal-header">
+
+                <div>
+                    <h5 class="modal-title" id="tituloModalCita">
+                        <i class="bi bi-calendar-plus"></i>
+                        Nueva cita
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Completa la información de la cita.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar">
+                </button>
+
+            </div>
+
+            <form id="formCita">
+
+                <div class="modal-body">
+
+                    <input type="hidden" id="citaId" />
+
+                    <div id="mensajeFormularioCita"
+                         role="status"></div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label for="clienteId" class="form-label">
+                                Cliente *
+                            </label>
+
+                            <select id="clienteId"
+                                    class="form-select" required>
+                                <option value="">
+                                    Seleccionar cliente
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="maquillistaId" class="form-label">
+                                Maquillista *
+                            </label>
+
+                            <select id="maquillistaId"
+                                    class="form-select" required>
+                                <option value="">
+                                    Seleccionar maquillista
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label for="servicioId" class="form-label">
+                                Servicio de maquillaje *
+                            </label>
+
+                            <select id="servicioId"
+                                    class="form-select" required>
+                                <option value="">
+                                    Seleccionar servicio
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="fechaHora" class="form-label">
+                                Fecha y hora *
+                            </label>
+
+                            <input type="datetime-local"
+                                   id="fechaHora"
+                                   class="form-control" required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="estadoCita" class="form-label">
+                                Estado
+                            </label>
+
+                            <select id="estadoCita" class="form-select">
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="Confirmada">Confirmada</option>
+                                <option value="Completada">Completada</option>
+                                <option value="Cancelada">Cancelada</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="montoTotal" class="form-label">
+                                Precio del servicio (RD$)
+                            </label>
+
+                            <input type="number"
+                                   id="montoTotal"
+                                   class="form-control"
+                                   value="0" readonly />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="montoPagado" class="form-label">
+                                Monto pagado (RD$)
+                            </label>
+
+                            <input type="number"
+                                   id="montoPagado"
+                                   class="form-control"
+                                   min="0" step="0.01"
+                                   value="0" required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="metodoPago" class="form-label">
+                                Método de pago
+                            </label>
+
+                            <select id="metodoPago" class="form-select">
+                                <option value="Efectivo">Efectivo</option>
+                                <option value="Transferencia">Transferencia</option>
+                                <option value="Tarjeta">Tarjeta</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="montoPendiente" class="form-label">
+                                Monto pendiente (RD$)
+                            </label>
+
+                            <input type="number"
+                                   id="montoPendiente"
+                                   class="form-control"
+                                   value="0" readonly />
+                        </div>
+
+                        <div class="col-12">
+                            <label for="notasCita" class="form-label">
+                                Notas adicionales
+                            </label>
+
+                            <textarea id="notasCita"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="Escribe alguna observación..."></textarea>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+
+                    <button type="submit"
+                            class="btn-beauty"
+                            id="btnGuardarCita">
+                        <i class="bi bi-check-circle"></i>
+                        Guardar cita
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+    <script src="~/js/citas.js" asp-append-version="true"></script>
+}
