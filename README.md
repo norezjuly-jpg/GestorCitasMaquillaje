@@ -26,6 +26,30 @@ Su interfaz cuenta con un diseño moderno, intuitivo y elegante, utilizando una 
 - Validaciones y mensajes de confirmación.
 - Almacenamiento de información en una base de datos.
 
+
+## 📸 Capturas de pantalla
+
+### 🏠 Panel principal
+
+Vista general del sistema, con indicadores de clientes, maquillistas, servicios y citas registradas.
+
+![Panel principal de Beauty Studio](screenshots/dashboard.png)
+
+### 📅 Gestión de citas
+
+Módulo que permite administrar las citas, consultar sus estados y controlar los pagos y balances pendientes.
+
+![Gestión de citas](screenshots/citas.png)
+
+### 👥 Gestión de clientes
+
+Módulo destinado al registro, consulta, edición y eliminación de clientes.
+
+![Gestión de clientes](screenshots/clientes.png)
+
+---
+
+
 ## 🛠️ Tecnologías utilizadas
 
 ![C#](https://img.shields.io/badge/C%23-512BD4?style=for-the-badge)
